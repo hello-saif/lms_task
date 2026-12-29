@@ -1,0 +1,176 @@
+// To read and write JSON:
+//
+//   final dashboardResponseModel = DashboardResponseModel.fromRawJson(json);
+//   final json = dashboardResponseModel.toRawJson();
+
+import 'dart:convert';
+
+class DashboardResponseModel {
+    bool? success;
+    Data? data;
+
+    DashboardResponseModel({
+        this.success,
+        this.data,
+    });
+
+    factory DashboardResponseModel.fromRawJson(String str) => DashboardResponseModel.fromJson(json.decode(str));
+
+    String toRawJson() => json.encode(toJson());
+
+    factory DashboardResponseModel.fromJson(Map<String, dynamic> json) => DashboardResponseModel(
+        success: json["success"],
+        data: json["data"] == null ? null : Data.fromJson(json["data"]),
+    );
+
+    Map<String, dynamic> toJson() => {
+        "success": success,
+        "data": data?.toJson(),
+    };
+}
+
+class Data {
+    Totals? totals;
+    List<Daily>? daily;
+    List<TopCourse>? topCourses;
+
+    Data({
+        this.totals,
+        this.daily,
+        this.topCourses,
+    });
+
+    factory Data.fromRawJson(String str) => Data.fromJson(json.decode(str));
+
+    String toRawJson() => json.encode(toJson());
+
+    factory Data.fromJson(Map<String, dynamic> json) => Data(
+        totals: json["totals"] == null ? null : Totals.fromJson(json["totals"]),
+        daily: json["daily"] == null ? null : List<Daily>.from(json["daily"]!.map((x) => Daily.fromJson(x))),
+        topCourses: json["topCourses"] == null ? null : List<TopCourse>.from(json["topCourses"]!.map((x) => TopCourse.fromJson(x))),
+    );
+
+    Map<String, dynamic> toJson() => {
+        "totals": totals?.toJson(),
+        "daily": daily == null ? null : List<dynamic>.from(daily!.map((x) => x.toJson())),
+        "topCourses": topCourses == null ? null : List<dynamic>.from(topCourses!.map((x) => x.toJson())),
+    };
+}
+
+class Daily {
+    String? date;
+    int? enrollments;
+    int? revenue;
+
+    Daily({
+        this.date,
+        this.enrollments,
+        this.revenue,
+    });
+
+    factory Daily.fromRawJson(String str) => Daily.fromJson(json.decode(str));
+
+    String toRawJson() => json.encode(toJson());
+
+    factory Daily.fromJson(Map<String, dynamic> json) => Daily(
+        date: json["date"],
+        enrollments: json["enrollments"],
+        revenue: json["revenue"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "date": date,
+        "enrollments": enrollments,
+        "revenue": revenue,
+    };
+}
+
+class TopCourse {
+    String? id;
+    String? title;
+    int? students;
+    int? completionPercent;
+    int? revenue;
+    int? ratingAverage;
+
+    TopCourse({
+        this.id,
+        this.title,
+        this.students,
+        this.completionPercent,
+        this.revenue,
+        this.ratingAverage,
+    });
+
+    factory TopCourse.fromRawJson(String str) => TopCourse.fromJson(json.decode(str));
+
+    String toRawJson() => json.encode(toJson());
+
+    factory TopCourse.fromJson(Map<String, dynamic> json) => TopCourse(
+        id: json["id"] == null ? null : ((String x) => RegExp(r'^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$').hasMatch(x) ? x : throw FormatException('Invalid UUID'))(json["id"]),
+        title: json["title"],
+        students: json["students"],
+        completionPercent: json["completionPercent"],
+        revenue: json["revenue"],
+        ratingAverage: json["ratingAverage"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "id": id,
+        "title": title,
+        "students": students,
+        "completionPercent": completionPercent,
+        "revenue": revenue,
+        "ratingAverage": ratingAverage,
+    };
+}
+
+class Totals {
+    int? courses;
+    int? publishedCourses;
+    int? students;
+    int? enrollments;
+    int? completionPercent;
+    int? revenue;
+    int? averageRating;
+    int? submissionsToGrade;
+
+    Totals({
+        this.courses,
+        this.publishedCourses,
+        this.students,
+        this.enrollments,
+        this.completionPercent,
+        this.revenue,
+        this.averageRating,
+        this.submissionsToGrade,
+    });
+
+    factory Totals.fromRawJson(String str) => Totals.fromJson(json.decode(str));
+
+    String toRawJson() => json.encode(toJson());
+
+    factory Totals.fromJson(Map<String, dynamic> json) => Totals(
+        courses: json["courses"],
+        publishedCourses: json["publishedCourses"],
+        students: json["students"],
+        enrollments: json["enrollments"],
+        completionPercent: json["completionPercent"],
+        revenue: json["revenue"],
+        averageRating: json["averageRating"],
+        submissionsToGrade: json["submissionsToGrade"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "courses": courses,
+        "publishedCourses": publishedCourses,
+        "students": students,
+        "enrollments": enrollments,
+        "completionPercent": completionPercent,
+        "revenue": revenue,
+        "averageRating": averageRating,
+        "submissionsToGrade": submissionsToGrade,
+    };
+}
+
+// Generated by https://quicktype.io
